@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>siema</title>
+</head>
+<body>
+    <h2>PROMOCJA!</h2>
+    <input type="radio" name="promocja" id="krotkie" value="20"> Krótkie
+    <input type="radio" name="promocja" id="srednie" value="30"> Średine
+    <input type="radio" name="promocja" id="poldlugie" value="40"> Półdługie
+    <input type="radio" name="promocja" id="dlugie" value="50"> Długie
+    <input type="button" id="5" value="Odkryj promocje" onclick="odkryj()">
+    <p id="wynik"></p>
+    <script>
+        function odkryj() {
+            let krotki = document.getElementById("krotkie").checked;
+            let sredni = document.getElementById("srednie").checked;
+            let poldlugi = document.getElementById("poldlugie").checked;
+            let dlugi = document.getElementById("dlugie").checked; 
+
+            let cena = 0;
+
+            if (krotki) {cena = krotkie.value}
+            else if (sredni) {cena = srednie.value}
+            else if (poldlugi) {cena = poldlugie.value}
+            else if (dlugi) {cena = dlugie.value}
+            let promocja = cena - 10;
+
+            document.getElementById("wynik").innerHTML = "cena promocyjna: " + promocja;
+        }
+    </script>
+</body>
+</html>
